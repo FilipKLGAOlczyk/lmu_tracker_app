@@ -64,10 +64,6 @@ $$;
 -- KROK 5: zablokuj bezpośredni zapis do tabeli, odczyt zostaje publiczny
 alter table leaderboard enable row level security;
 
--- Sprawdź, jakie polityki już istnieją:
---   select policyname, cmd, roles from pg_policies where tablename = 'leaderboard';
--- Usuń każdą politykę INSERT / UPDATE / ALL (nazwę weź z wyniku powyżej):
---   drop policy "nazwa polityki" on leaderboard;
 
 drop policy if exists "public read" on leaderboard;
 create policy "public read" on leaderboard for select using (true);

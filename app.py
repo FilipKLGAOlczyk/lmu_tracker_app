@@ -147,7 +147,6 @@ def tick(sim_info, state):
                 process_clean_lap(state, last_lap_time)
             else:
                 print(f"Okrążenie nieważne: {last_lap_time:.3f} s. Reset serii.")
-                state.laps.clear()
         state.lap_number = laps_completed
         state.lap_valid = True
 
