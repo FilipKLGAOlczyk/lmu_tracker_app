@@ -1,8 +1,13 @@
-# LMU Tracker 🏎️
+# LMU Leaderboard – Tracker 🏎️
+
+[![CI](https://github.com/FilipKLGAOlczyk/lmu_tracker_app/actions/workflows/ci.yml/badge.svg)](https://github.com/FilipKLGAOlczyk/lmu_tracker_app/actions/workflows/ci.yml)
 
 A Windows tracker for **Le Mans Ultimate** that reads live telemetry from the game, calculates the **average time of your last five clean laps** and uploads your best result for each track and car to an online leaderboard.
 
-This is the data-collection half of the project. The results are displayed by the web page **[LMU_tracker_page](https://github.com/FilipKLGAOlczyk/LMU_tracker_page)** ([live demo](https://lmu-leaderboard-page.vercel.app)).
+**LMU Leaderboard** consists of two repositories:
+
+- **Tracker** (this repo): Python app that collects the data and saves it to the database.
+- **Web page**: [LMU_tracker_page](https://github.com/FilipKLGAOlczyk/LMU_tracker_page) (React + Vite) that displays the ranking – [live demo](https://lmu-leaderboard-page.vercel.app).
 
 > Unofficial fan project, not affiliated with the developers of Le Mans Ultimate.
 
@@ -102,6 +107,17 @@ Table `leaderboard` (one row per driver, track, class and car):
 Function `submit_time(p_name, p_track, p_class, p_car, p_avg_s, p_avg_text)` returns `true` if the result was saved as a new best and `false` otherwise. It rejects lap averages outside 20–1800 seconds and overly long names.
 
 Anyone who has the public key can still call `submit_time` with made-up times. That is fine for a leaderboard among friends; for a public one, add authentication.
+
+## Tests
+
+The lap-tracking logic is covered by unit tests that use fakes instead of the real game and database, so they run anywhere:
+
+```bash
+pip install pytest
+pytest
+```
+
+The tests run automatically on every push with GitHub Actions (`.github/workflows/ci.yml`).
 
 ## Windows executable (optional)
 
