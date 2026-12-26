@@ -3,7 +3,7 @@ import pytest
 
 
 def make_sim(laps, last, invalid=False, pits=False, track=b"Le Mans\0",
-             car=b"Garage 56\0", car_class=b"GARAGE 56 NASCAR\0", has_vahicle=True):
+             car=b"Garage 56\0", car_class=b"GARAGE 56 NASCAR\0", has_vehicle=True):
     player_scoring = NS(
         mDriverName=b"Tester\0",
         mVehicleName=car,
@@ -13,7 +13,7 @@ def make_sim(laps, last, invalid=False, pits=False, track=b"Le Mans\0",
         mInPits=pits,
     )
     telemetry = NS(
-        playerHasVehicle=has_vahicle,
+        playerHasVehicle=has_vehicle,
         playerVehicleIdx=0,
         telemInfo=[NS(mLapInvalidated=invalid)],
     )
@@ -45,7 +45,7 @@ def test_first_reading(app):
     state = app.SessionState()
     app.tick(make_sim(0, -1), state)
     assert state.lap_number == 0
-    assert app.mock_db_calls == []
+    assert app.mock_db.calls == []
 
 
 def first_reading_only_syncs(app):
