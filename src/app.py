@@ -112,7 +112,7 @@ def read_combo(scoring, player_scoring):
         decode(player_scoring.mDriverName),
         decode(scoring.scoringInfo.mTrackName),
         decode(player_scoring.mVehicleClass),
-        decode(player_scoring.mVehicleName),
+        decode(player_scoring.mVehicleName), #byc moze mVehicleModel da marke
     )
 
 
