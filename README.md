@@ -86,7 +86,7 @@ Use the **anon** key, never the `service_role` key. The anon key is enough, beca
 ## Usage
 
 ```bash
-python app.py
+python .\src\app.py
 ```
 
 Start it before or after launching the game. It waits for Le Mans Ultimate and then tracks your laps automatically.
